@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Spline+Sans+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Archival paper palette */
+  --paper:      #EAE2CE;   /* warm ivory base */
+  --paper-2:    #F4EEDF;   /* lifted card */
+  --paper-deep: #DFD5BC;   /* recessed panel */
+  --ink:        #201D16;   /* warm near-black */
+  --ink-2:      #6A6350;   /* muted */
+  --ink-3:      #968D74;   /* faint */
+  --seal:       #9B3322;   /* oxblood specimen stamp */
+  --seal-soft:  rgba(155, 51, 34, 0.10);
+  --gold:       #96752A;   /* intaglio gold */
+  --line:       rgba(32, 29, 22, 0.16);
+  --line-soft:  rgba(32, 29, 22, 0.08);
+  --line-gold:  rgba(150, 117, 42, 0.35);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Newsreader', Georgia, serif;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Paper grain + faint engraved field over the whole page */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* ───────── Typography ───────── */
+.display {
+  font-family: 'Fraunces', serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+}
+
+.serif { font-family: 'Newsreader', Georgia, serif; }
+
+.mono {
+  font-family: 'Spline Sans Mono', monospace;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Letterspaced small-caps labels */
+.eyebrow {
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--seal);
+}
+
+.eyebrow-muted {
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.lede {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  font-weight: 350;
+}
+
+/* ───────── Rules & marks ───────── */
+.rule { height: 1px; background: var(--line); border: 0; }
+.rule-gold { height: 1px; background: var(--line-gold); border: 0; }
+
+/* Corner registration mark (crop-mark) */
+.regmark {
+  position: absolute;
+  width: 12px; height: 12px;
+  pointer-events: none;
+  color: var(--seal);
+  opacity: 0.7;
+}
+.regmark::before, .regmark::after {
+  content: ''; position: absolute; background: currentColor;
+}
+.regmark::before { left: 0; top: 50%; width: 100%; height: 1px; transform: translateY(-50%); }
+.regmark::after  { top: 0; left: 50%; height: 100%; width: 1px; transform: translateX(-50%); }
+
+/* ───────── Buttons ───────── */
+.btn-seal {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 14px 26px;
+  background: var(--seal);
+  color: var(--paper-2);
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer; border: 0;
+  transition: transform 0.25s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s, background 0.25s;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.btn-seal:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); background: #86291b; }
+.btn-seal:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+
+.btn-line {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 13px 22px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer;
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+  width: 100%;
+}
+.btn-line:hover { border-color: var(--seal); color: var(--seal); background: var(--seal-soft); }
+
+/* ───────── Specimen card (library grid) ───────── */
+.specimen {
+  position: relative;
+  display: block;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.4s cubic-bezier(.2,.8,.2,1), box-shadow 0.4s, border-color 0.4s;
+}
+.specimen:hover {
+  transform: translateY(-6px);
+  border-color: var(--ink);
+  box-shadow: 6px 10px 0 rgba(32,29,22,0.10);
+}
+.specimen:hover .specimen-no { color: var(--seal); }
+.specimen-mount {
+  position: relative; width: 100%; padding: 22px 22px 14px;
+  background:
+    linear-gradient(var(--line-soft), var(--line-soft)) 0 0/100% 100%,
+    var(--paper-deep);
+}
+.specimen-no { transition: color 0.4s; }
+
+/* ───────── Detail-page hover bits ───────── */
+.back-link { transition: color 0.2s, gap 0.2s; }
+.back-link:hover { color: var(--seal) !important; }
+
+.sec-chip { /* static — no hover state */ }
+
+.navlink { transition: color 0.2s, border-color 0.2s, background 0.2s; position: relative; }
+.navlink:hover { color: var(--ink) !important; border-color: var(--seal); background: var(--seal-soft); }
+
+/* Carousel tab buttons */
+.tab-btn {
+  padding: 9px 18px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.tab-btn:hover { border-color: var(--seal); color: var(--seal); background: var(--seal-soft); }
+.tab-btn.is-active {
+  border-color: var(--seal);
+  background: var(--seal);
+  color: var(--paper-2);
+}
+
+.ctrl-arrow {
+  width: 38px; height: 38px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.ctrl-arrow:hover { border-color: var(--seal); color: var(--seal); background: var(--seal-soft); }
+
+/* Footer portfolio link */
+.footer-link { transition: color 0.2s; }
+.footer-link:hover { color: var(--seal) !important; }
+
+/* Specimen watermark stamp */
+.stamp {
+  font-family: 'Spline Sans Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--seal);
+  border: 2px solid var(--seal);
+  padding: 6px 14px;
+  opacity: 0.55;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 2px;
+}
+
+/* ───────── Scrollbar ───────── */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--paper-deep); }
+::-webkit-scrollbar-thumb { background: var(--ink-3); border: 3px solid var(--paper-deep); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-2); }
+
+::selection { background: var(--seal); color: var(--paper-2); }
+
+canvas { display: block; }
+
+/* ───────── Responsive ───────── */
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr !important; padding: 116px 24px 80px !important; min-height: auto !important; }
+  .hero-art { height: 360px !important; margin-top: 12px; }
+}
+
+@media (max-width: 980px) {
+  #library { padding: 80px 24px 90px !important; }
+  .note-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 14px !important; }
+}
+@media (max-width: 520px) {
+  .note-grid { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 768px) {
+  .spec-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .plate-row { grid-template-columns: 1fr !important; gap: 24px !important; }
+  .pager { grid-template-columns: 1fr !important; }
+  .sec-row { grid-template-columns: 1fr !important; gap: 8px !important; }
+}
+
+/* Page-load reveal */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rise { opacity: 0; animation: rise 0.9s cubic-bezier(.2,.8,.2,1) forwards; }
