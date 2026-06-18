@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Hryvnia — A Numismatic Field Guide',
+  title: 'Hryvnia',
   description: 'A field guide to the banknotes of Ukraine — the art, history and security of the hryvnia, plate by plate.',
 }
 
